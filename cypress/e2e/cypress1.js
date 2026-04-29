@@ -1,4 +1,8 @@
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
+import TodoPage from '../support/pages/todoMVC.js';
+
+const todoPage = new TodoPage();
+
 /* Abrir página de TodoMVC */
 Given("I open the todo application", () => {
   cy.visit("http://todomvc-app-for-testing.surge.sh/");
@@ -6,63 +10,50 @@ Given("I open the todo application", () => {
 
 /* Agregar tarea */
 When("I add {string} to the list", (task) => {
-  cy.get(".new-todo").type(task).type("{enter}");
+  todoPage.addTodo(task);
 });
-
 
 /* Comprobar que tarea esta en lista */
 Then("I should see {string} in the list", (task) => {
-  cy.get(".todo-list").contains(task);
+  todoPage.checkTask(task);
 });
 
 /* Comprobar que no hay tarea en lista */
 Then("I should not see {string} in the list", (task) => {
-  cy.get(".todo-list").should("not.contain", task);
+  todoPage.checkNotExistTask(task);
 });
 
 /* Marcar tarea como completada */
 When("I mark {string} as completed", (task) => {
-  cy.get(".todo-list").contains(task).parents("li").find('input[type="checkbox"]').check({ force: true });
+  todoPage.markTask(task);
 });
 
 /* Comprobar que tarea esta completada */
 Then("{string} should be marked as completed", (task) => {
-  cy.get(".todo-list")
-    .contains(task)
-    .parents("li")
-    .should("have.class", "completed");
+  todoPage.checkCompleted(task);
 });
 
 /* Marcar tarea como Pendiente de hacer */
 When("I unmark {string} as completed", (task) => {
-  cy.get(".todo-list").contains(task).parents("li").find('input[type="checkbox"]').uncheck({ force: true });
+  todoPage.unMarkTask(task);
 });
 
 /* Comprobar que tarea esta como Pendiente de hacer */
 Then("{string} should not be marked as completed", (task) => {
-  cy.get(".todo-list")
-    .contains(task)
-    .parents("li")
-    .should("not.have.class", "completed");
+  todoPage.checkActive(task);
 });
 
 /* Cambiar nombre de tarea */
 When("I edit the task {string} to {string}", (oldTask, newTask) => {
-  cy.get(".todo-list").contains(oldTask).dblclick();
-  cy.get(".edit").clear().type(`${newTask}{enter}`);
+  todoPage.editTask(oldTask, newTask);
 });
 
 /* Eliminar tarea */
 When("I delete the task {string} from list", (task) => {
-  cy.get(".todo-list").contains(task).parents("li").find('button.destroy').click({ force: true });
+  todoPage.deleteTask(task);
 });
 
-/* Elegir filtro All */
+/* Elegir filtro*/
 When("I select filter as {string}", (filter) => {
-  cy.contains(filter).parents("li").click();
+  todoPage.selectFilter(filter);
 });
-
-
-/* Elegir filtro Active */
-
-/* Elegir filtro Completed */
