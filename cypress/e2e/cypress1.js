@@ -53,7 +53,7 @@ When("I delete the task {string} from list", (task) => {
   todoPage.deleteTask(task);
 });
 
-/* Elegir filtro*/
+/* Elegir filtro */
 When("I select filter as {string}", (filter) => {
   todoPage.selectFilter(filter);
 });
